@@ -9,6 +9,7 @@ to [Common Changelog](https://common-changelog.org)
 ### Fixed
 
 - Fix circos plot sometimes raising an error. ([#235](https://github.com/metagenlab/zDB/pull/235)) (Niklaus Johner)
+- Fix orthogroup extraction when optional annotations return empty tables. ([#236](https://github.com/metagenlab/zDB/pull/236)) (Niklaus Johner)
 
 ### Changed
 

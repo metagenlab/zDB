@@ -264,20 +264,21 @@ class ExtractOrthogroupView(ExtractHitsBaseView, OrthogroupViewMixin):
         config_table = db.get_config_table()
         annotations = []
         if config_table.get("KEGG", False):
-            header.append("KO")
             ko_hits = db.get_ko_hits(seqids, search_on="seqid", indexing="seqid")
             ko_desc = db.get_ko_desc(ko_hits["ko"].astype(str).to_list(), as_df=True)
             ko_hits = ko_hits.join(ko_desc.set_index("ko"), on="ko")
-            annotations.append(ko_hits)
+            if len(ko_hits) > 0:
+                header.append("KO")
+                annotations.append(ko_hits)
         if config_table.get("COG", False):
-            header.append("COG")
             cog_hits = db.get_cog_hits(seqids, indexing="seqid", search_on="seqid")
             cog_desc = db.get_cog_summaries(
                 cog_hits["cog"].to_list(), as_df=True, only_cog_desc=True
             )
             cog_hits = cog_hits.join(cog_desc["description"], on="cog")
-            annotations.append(cog_hits)
-
+            if len(cog_hits) > 0:
+                header.append("COG")
+                annotations.append(cog_hits)
         if len(annotations) == 2:
             return header, annotations[0].join(
                 annotations[1], how="outer", lsuffix="_ko", rsuffix="_cog"
