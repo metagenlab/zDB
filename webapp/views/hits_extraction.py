@@ -76,7 +76,7 @@ class ExtractHitsBaseView(View):
 
     @property
     def _table_headers(self):
-        return super(ExtractHitsBaseView, self).table_headers
+        return super().table_headers
 
     @property
     def table_headers(self):
@@ -86,10 +86,10 @@ class ExtractHitsBaseView(View):
         self.extract_form_class = make_extract_form(
             self.db, self.view_name, plasmid=True, label=self.object_name_plural
         )
-        return super(ExtractHitsBaseView, self).dispatch(request, *args, **kwargs)
+        return super().dispatch(request, *args, **kwargs)
 
     def get_context(self, **kwargs):
-        context = super(ExtractHitsBaseView, self).get_context(**kwargs)
+        context = super().get_context(**kwargs)
         context["table_help"] = self.table_help
         if getattr(self, "show_results", False):
             ref_genomes = (
@@ -264,20 +264,21 @@ class ExtractOrthogroupView(ExtractHitsBaseView, OrthogroupViewMixin):
         config_table = db.get_config_table()
         annotations = []
         if config_table.get("KEGG", False):
-            header.append("KO")
             ko_hits = db.get_ko_hits(seqids, search_on="seqid", indexing="seqid")
             ko_desc = db.get_ko_desc(ko_hits["ko"].astype(str).to_list(), as_df=True)
             ko_hits = ko_hits.join(ko_desc.set_index("ko"), on="ko")
-            annotations.append(ko_hits)
+            if len(ko_hits) > 0:
+                header.append("KO")
+                annotations.append(ko_hits)
         if config_table.get("COG", False):
-            header.append("COG")
             cog_hits = db.get_cog_hits(seqids, indexing="seqid", search_on="seqid")
             cog_desc = db.get_cog_summaries(
                 cog_hits["cog"].to_list(), as_df=True, only_cog_desc=True
             )
             cog_hits = cog_hits.join(cog_desc["description"], on="cog")
-            annotations.append(cog_hits)
-
+            if len(cog_hits) > 0:
+                header.append("COG")
+                annotations.append(cog_hits)
         if len(annotations) == 2:
             return header, annotations[0].join(
                 annotations[1], how="outer", lsuffix="_ko", rsuffix="_cog"
@@ -498,7 +499,7 @@ class ExtractCogView(ExtractHitsBaseView, CogViewMixin):
         )
         series_str = ",".join([serie_all, serie_selection])
         series = f"[{series_str}]"
-        labels_str = ",".join([f'"{funct}"' for funct in cat_count.keys()])
+        labels_str = ",".join([f'"{funct}"' for funct in cat_count])
         labels = f"[{labels_str}]"
 
         self.show_results = True
