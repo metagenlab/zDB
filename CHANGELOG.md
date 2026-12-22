@@ -8,6 +8,14 @@ to [Common Changelog](https://common-changelog.org)
 
 ### Fixed
 
+### Changed
+
+### Added
+
+## 1.3.13 - 2026-12-22
+
+### Fixed
+
 - Fix circos plot sometimes raising an error. ([#235](https://github.com/metagenlab/zDB/pull/235)) (Niklaus Johner)
 - Fix orthogroup extraction when optional annotations return empty tables. ([#236](https://github.com/metagenlab/zDB/pull/236)) (Niklaus Johner)
 
@@ -15,8 +23,6 @@ to [Common Changelog](https://common-changelog.org)
 
 - Migrate from ete3 to ete4. ([#230](https://github.com/metagenlab/zDB/pull/230)) (Niklaus Johner)
 - Make most phylogenetic trees interactive. ([#231](https://github.com/metagenlab/zDB/pull/231)) (Niklaus Johner)
-
-### Added
 
 ## 1.3.12 - 2026-05-06
 
