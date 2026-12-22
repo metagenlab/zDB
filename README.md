@@ -364,8 +364,8 @@ If you want to contribute, feel free to open a PR describing your changes and ma
     - Clone `bioconda-recipes`
     - Modify the zdb recipe (`recipes/zdb/meta.yaml`) to download the tar file from master (set url to https://github.com/metagenlab/zDB/archive/refs/heads/master.tar.gz)
     - Run linting check (`bioconda-utils lint --packages zdb`)
-    - Build the package `bioconda-utils build --docker --mulled-test --packages zdb`
-    - Create a conda environment with the build package: `conda create -n test_zdb -c conda-forge -c /home/njohner/bin/miniconda3/envs/bioconda/conda-bld/ -c bioconda zdb apptainer`
+    - Build the package `bioconda-utils build --docker --container-test --packages zdb`
+    - Create a conda environment with the build package: `conda create -n test_zdb -c conda-forge -c /home/njohner/miniforge3/envs/bioconda/conda-bld/ -c bioconda zdb apptainer`
     - Activate the environment and test zdb
 - Make a release (can be done directly on github: https://github.com/metagenlab/zDB/releases)
 - Release on bioconda:
