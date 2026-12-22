@@ -538,7 +538,7 @@ def make_div(figure_or_data, include_plotlyjs=False, show_link=False, div_id=Non
     div = offline.plot(
         figure_or_data,
         include_plotlyjs=include_plotlyjs,
-        show_link=show_link,
+        config={"show_link": True},
         output_type="div",
     )
     if ".then(function ()" in div:
