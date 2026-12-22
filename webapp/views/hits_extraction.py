@@ -76,7 +76,7 @@ class ExtractHitsBaseView(View):
 
     @property
     def _table_headers(self):
-        return super(ExtractHitsBaseView, self).table_headers
+        return super().table_headers
 
     @property
     def table_headers(self):
@@ -86,10 +86,10 @@ class ExtractHitsBaseView(View):
         self.extract_form_class = make_extract_form(
             self.db, self.view_name, plasmid=True, label=self.object_name_plural
         )
-        return super(ExtractHitsBaseView, self).dispatch(request, *args, **kwargs)
+        return super().dispatch(request, *args, **kwargs)
 
     def get_context(self, **kwargs):
-        context = super(ExtractHitsBaseView, self).get_context(**kwargs)
+        context = super().get_context(**kwargs)
         context["table_help"] = self.table_help
         if getattr(self, "show_results", False):
             ref_genomes = (
@@ -499,7 +499,7 @@ class ExtractCogView(ExtractHitsBaseView, CogViewMixin):
         )
         series_str = ",".join([serie_all, serie_selection])
         series = f"[{series_str}]"
-        labels_str = ",".join([f'"{funct}"' for funct in cat_count.keys()])
+        labels_str = ",".join([f'"{funct}"' for funct in cat_count])
         labels = f"[{labels_str}]"
 
         self.show_results = True

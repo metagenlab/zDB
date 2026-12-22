@@ -152,7 +152,7 @@ def format_hmm_url(hmm_id):
         return (
             f'<a href="https://www.ncbi.nlm.nih.gov/genome/annotation_prok/evidence/{hmm_id}"'
             f' target="_blank">{hmm_id}&nbsp{icon_external_link}</a>'
-        )  # noqa
+        )
     return hmm_id
 
 
@@ -352,7 +352,7 @@ class TabularResultTab(ResultTab):
             badge = len(kwargs["table_data"])
         else:
             badge = None
-        super(TabularResultTab, self).__init__(
+        super().__init__(
             tabid, title, template, show_badge=show_badge, badge=badge, **kwargs
         )
 
@@ -519,11 +519,9 @@ def genomic_region_df_to_js(df, start, end, contig_size, contig_topology, name=N
 
         prod = to_s(data["product"])
         features.append(
-            (
-                f"{{start: {data.start_pos}, gene: {to_s(feature_name)}, end: {data.end_pos},"
-                f"strand: {data.strand}, type: {to_s(feature_type)}, product: {prod},"
-                f"locus_tag: {to_s(data.locus_tag)}}}"
-            )
+            f"{{start: {data.start_pos}, gene: {to_s(feature_name)}, end: {data.end_pos},"
+            f"strand: {data.strand}, type: {to_s(feature_type)}, product: {prod},"
+            f"locus_tag: {to_s(data.locus_tag)}}}"
         )
     features_str = "[" + ",".join(features) + "]"
     genome_name = ""
